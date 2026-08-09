@@ -1,0 +1,57 @@
+{
+  "entities": {
+    "products": {
+      "title": "Products",
+      "description": "Store products catalog",
+      "properties": {
+        "title": { "type": "string" },
+        "price": { "type": "number" },
+        "originalPrice": { "type": "number" },
+        "category": { "type": "string" },
+        "images": { "type": "array", "items": { "type": "string" } },
+        "sizes": { "type": "array", "items": { "type": "string" } },
+        "description": { "type": "string" },
+        "inStock": { "type": "boolean" },
+        "isBestSeller": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["title", "price", "category", "images"]
+    },
+    "promos": {
+      "title": "Promos",
+      "description": "Promo banners",
+      "properties": {
+        "code": { "type": "string" },
+        "discount": { "type": "number" },
+        "text": { "type": "string" }
+      },
+      "required": ["text"]
+    },
+    "orders": {
+      "title": "Orders",
+      "description": "Customer order history",
+      "properties": {
+        "customerName": { "type": "string" },
+        "mobile": { "type": "string" },
+        "address": { "type": "string" },
+        "items": { "type": "array" },
+        "totalAmount": { "type": "number" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["customerName", "mobile", "address", "items", "totalAmount"]
+    },
+    "complaints": {
+      "title": "Complaints",
+      "description": "Customer complaints",
+      "properties": {
+        "customerName": { "type": "string" },
+        "mobile": { "type": "string" },
+        "orderId": { "type": "string" },
+        "issue": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["customerName", "mobile", "issue"]
+    }
+  }
+}

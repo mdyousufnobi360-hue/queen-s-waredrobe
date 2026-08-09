@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Products collection: Readable by everyone, writeable for app management
+    match /products/{productId} {
+      allow read: if true;
+      allow create, update, delete: if true;
+    }
+
+    // Orders collection: Allow customers to create orders, allow read/write for order processing
+    match /orders/{orderId} {
+      allow create: if request.resource.data.keys().hasAll(['customerName', 'phone', 'address', 'items', 'total']);
+      allow read, update, delete: if true;
+    }
+
+    // Complaints collection: Allow customers to submit complaints
+    match /complaints/{complaintId} {
+      allow create: if request.resource.data.keys().hasAll(['customerName', 'phone', 'message']);
+      allow read, update, delete: if true;
+    }
+
+    // Default catch-all
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}
+

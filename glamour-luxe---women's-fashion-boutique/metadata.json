@@ -1,0 +1,6 @@
+{
+  "name": "Queen's Wardrobe - Luxury Ethnic Boutique",
+  "description": "বাংলাদেশের সেরা থ্রি-পিস, শাড়ি, কুর্তি, লেহেঙ্গা এবং লাক্সারি ফ্যাশনের এক্সক্লুসিভ ই-কমার্স শপ।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
